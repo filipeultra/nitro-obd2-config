@@ -1,5 +1,5 @@
 {
-  "versao": 2,
+  "versao": 3,
   "atualizadoEm": "2026-11-28",
   "ble": {
     "pausaAposConexaoMs": 1500,
@@ -10,8 +10,27 @@
     "finalLinha": "CR",
     "comandoTeste": "ATZ",
     "ordemEscrita": ["SemResposta", "ComResposta"],
-    "perfis": [
-      { "nomeComeca": "OBDBLE", "servico": "FFF0", "entrada": "FFF1", "saida": "FFF1", "escrita": "SemResposta" }
-    ]
+    "perfis": [],
+    "cascata": {
+      "prazoTotalMs": 90000,
+      "prazoOperacaoMs": 4000,
+      "prazoReconexaoMs": 10000,
+      "usarReceitaSalva": true,
+      "igualdadePorUuid": true,
+      "logKable": "Dados",
+      "estrategias": [
+        { "id": "E1", "conexao": "NOVA", "assentarMs": 600, "inscricao": "TODAS", "saida": "PREFERIDA", "escrita": "SemResposta", "pausaMs": 300, "finalLinha": "CR", "comando": "ATZ", "prazoMs": 4000 },
+        { "id": "E2", "conexao": "MESMA", "inscricao": "TODAS", "saida": "PREFERIDA", "escrita": "ComResposta", "pausaMs": 300, "finalLinha": "CR", "comando": "ATZ", "prazoMs": 3000 },
+        { "id": "E3", "conexao": "NOVA", "esperaReconexaoMs": 1500, "assentarMs": 1500, "inscricao": "TODAS", "saida": "PREFERIDA", "escrita": "SemResposta", "pausaMs": 1000, "finalLinha": "CR", "comando": "ATZ", "repetir": true, "prazoMs": 6000 },
+        { "id": "E4", "conexao": "MESMA", "inscricao": "TODAS", "saida": "PREFERIDA", "escrita": "SemResposta", "pausaMs": 300, "finalLinha": "CRLF", "comando": "ATI", "prazoMs": 3000 },
+        { "id": "E5", "conexao": "MESMA", "inscricao": "TODAS", "saida": "PREFERIDA", "escrita": "SemResposta", "pausaMs": 300, "finalLinha": "CR", "comando": "ATZ", "fatia": "BYTE_A_BYTE", "prazoMs": 4000 },
+        { "id": "E6", "conexao": "NOVA", "esperaReconexaoMs": 3000, "assentarMs": 3000, "inscricao": "SO_ENTRADA", "saida": "PREFERIDA", "escrita": "ComResposta", "pausaMs": 500, "finalLinha": "CR", "comando": "ATZ", "prazoMs": 5000 },
+        { "id": "E7", "conexao": "NOVA", "esperaReconexaoMs": 1500, "assentarMs": 1500, "inscricao": "DEPOIS_DE_ESCREVER", "saida": "PREFERIDA", "escrita": "SemResposta", "pausaMs": 0, "finalLinha": "CR", "comando": "ATZ", "prazoMs": 4000 },
+        { "id": "E8", "conexao": "MESMA", "inscricao": "SO_ENTRADA", "saida": "ALTERNATIVA", "escrita": "SemResposta", "pausaMs": 300, "finalLinha": "CR", "comando": "ATZ", "prazoMs": 3000 },
+        { "id": "E9", "conexao": "MESMA", "inscricao": "SO_ENTRADA", "saida": "ALTERNATIVA", "escrita": "ComResposta", "pausaMs": 300, "finalLinha": "CR", "comando": "ATZ", "prazoMs": 3000 },
+        { "id": "E10", "conexao": "MESMA", "inscricao": "SO_ENTRADA", "saida": "ALTERNATIVA", "escrita": "SemResposta", "pausaMs": 300, "finalLinha": "CRLF", "comando": "ATI", "prazoMs": 3000 },
+        { "id": "E11", "conexao": "MESMA", "inscricao": "LER", "saida": "PREFERIDA", "escrita": "ComResposta", "pausaMs": 300, "finalLinha": "CR", "comando": "ATI", "prazoMs": 2000 }
+      ]
+    }
   }
 }
