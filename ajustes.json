@@ -1,11 +1,14 @@
 {
-  "versao": 1,
+  "versao": 2,
   "atualizadoEm": "2026-11-28",
   "ble": {
-    "pausaAposInscricaoMs": 300,
+    "pausaAposConexaoMs": 1500,
+    "pausaAposInscricaoMs": 500,
     "prazoInscricaoMs": 12000,
     "prazoAtzMs": 5000,
     "acordarAntesDoAtz": true,
+    "finalLinha": "CR",
+    "comandoTeste": "ATZ",
     "ordemEscrita": ["SemResposta", "ComResposta"],
     "perfis": [
       { "nomeComeca": "OBDBLE", "servico": "FFF0", "entrada": "FFF1", "saida": "FFF1", "escrita": "SemResposta" }
