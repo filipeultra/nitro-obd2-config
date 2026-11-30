@@ -1,6 +1,13 @@
 {
-  "versao": 3,
-  "atualizadoEm": "2026-11-28",
+  "versao": 4,
+  "atualizadoEm": "2026-11-30",
+  "combustivel": {
+    "etanol_gasolina": [
+      { "desde": "2000-01-01", "pct": 27, "fonte": "dado anterior a 01/08/2025, a conferir" },
+      { "desde": "2025-08-01", "pct": 30, "fonte": "Resolução CNPE nº 9, de 25/06/2025" },
+      { "desde": "2026-08-01", "pct": 32, "fonte": "Resolução CNPE nº 9, de 14/07/2026 (E32, excepcional e temporária)" }
+    ]
+  },
   "ble": {
     "pausaAposConexaoMs": 1500,
     "pausaAposInscricaoMs": 500,
